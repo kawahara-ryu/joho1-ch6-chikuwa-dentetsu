@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ちくわ電鉄 〜サイコロ期待値と物件データ総資産バトル〜</title>
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-pixel-world.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="dt-hud">
+        <div class="dt-stat"><span>DATE</span><strong id="hud-date">1年目 4月</strong></div>
+        <div class="dt-stat"><span>MONEY</span><strong id="hud-money">10億円</strong></div>
+        <div class="dt-stat"><span>GOAL</span><strong id="hud-goal">あと 12マス</strong></div>
+        <div class="dt-stat"><span>RANK</span><strong id="hud-rank">見習い社長</strong></div>
+        <div class="dt-tools">
+            <button type="button" class="dt-btn" onclick="toraModal.open()">📘 虎の巻</button>
+            <button type="button" id="btn-audio" class="dt-btn" onclick="toggleAudio()">🔇 OFF</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section id="screen-title" class="screen active">
+            <div class="dt-box">
+                <div class="dt-sub">情報I・第6章 // EXPECTED VALUE &amp; CROSS-TAB RAILROAD</div>
+                <h1>ちくわ電鉄 〜サイコロ期待値と物件データ総資産バトル〜</h1>
+                <div class="hero-banner-wrap"><img src="./hero_banner.jpg" alt="ちくわ電鉄 看板イラスト" class="hero-banner-img"></div>
+                <p class="dt-lead">青駅・赤駅・黄駅の路線を進めながら、サイコロ100回試行の期待値収束・外れ値物件データ・クロス集計表を読み解いて日本一の大社長を目指そう！</p>
+                <div class="station-preview">
+                    <span class="st-chip blue">● 青駅（収益＋）</span>
+                    <span class="st-chip red">● 赤駅（出費−）</span>
+                    <span class="st-chip yel">● 黄駅（カード）</span>
+                    <span class="st-chip goal">★ 目的地（決算）</span>
+                </div>
+                <div class="dt-mutter"><strong>虚無ちくわ社長：</strong>「赤駅に止まりすぎて穴から湯気が出てるちく…サイコロの期待値は3.5なのに人生は厳しいちく…」</div>
+                <div class="dt-actions">
+                    <button type="button" id="btn-start" class="dt-btn primary dt-pulse" onclick="startApp()">▶ 出発進行！</button>
+                    <button type="button" class="dt-btn" onclick="toraModal.open()">📘 虎の巻（図解）</button>
+                    <button type="button" class="dt-btn" onclick="startAtStage(4)">📝 共通テスト演習(6問)</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-play" class="screen">
+            <nav class="st-tabs" aria-label="電鉄タブ">
+                <button type="button" class="st-tab active" data-st="1" onclick="switchStage(1)">1. 路線＆期待値</button>
+                <button type="button" class="st-tab" data-st="2" onclick="switchStage(2)">2. 物件＆外れ値</button>
+                <button type="button" class="st-tab" data-st="3" onclick="switchStage(3)">3. クロス集計表</button>
+                <button type="button" class="st-tab" data-st="4" onclick="switchStage(4)">4. 共テ演習(6問)</button>
+            </nav>
+
+            <!-- S1: すごろく路線 & サイコロ100回期待値シミュレーション -->
+            <div id="stage-1" class="stage-pane active">
+                <div class="dt-box">
+                    <div class="stage-head">
+                        <h2>🚂 S1：すごろく路線 ＆ サイコロ期待値シミュレータ</h2>
+                        <span class="st-badge" id="badge-s1">未クリア</span>
+                    </div>
+                    <canvas id="rail-cv" width="560" height="150"></canvas>
+                    <div class="dice-row">
+                        <button type="button" id="btn-dice-1" class="dt-btn primary" onclick="rollDice(1)">🎲 普通 1個（期待値3.5）</button>
+                        <button type="button" id="btn-dice-2" class="dt-btn" onclick="rollDice(2)">🎲🎲 急行 2個（期待値7.0）</button>
+                        <button type="button" id="btn-dice-3" class="dt-btn" onclick="rollDice(3)">🎲🎲🎲 特急 3個（期待値10.5）</button>
+                        <button type="button" id="btn-sim-100" class="dt-btn gold" onclick="simDice100()">⚡ 100回試行シミュ</button>
+                    </div>
+                    <div class="sim-box" id="dice-sim-box">
+                        <div id="dice-sim-lbl">ボタンを押すと、標本平均が理論期待値へ近づく様子をグラフ表示するちく！</div>
+                        <canvas id="dice-hist-cv" width="520" height="120"></canvas>
+                    </div>
+                    <div class="dt-mutter mini" id="s1-msg">まずはサイコロで出発進行！「⚡ 100回試行シミュ」も試そうちく！</div>
+                    <div class="stage-footer">
+                        <button type="button" class="dt-btn primary" onclick="switchStage(2)">次へ：S2 物件ROI＆外れ値 ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S2: 物件購入ROI & 外れ値による平均 vs 中央値 -->
+            <div id="stage-2" class="stage-pane">
+                <div class="dt-box">
+                    <div class="stage-head">
+                        <h2>🏢 S2：物件ROI決算 ＆ 外れ値駅（平均 vs 中央値）</h2>
+                        <span class="st-badge" id="badge-s2">未クリア</span>
+                    </div>
+                    <div class="prop-grid" id="prop-grid"></div>
+                    <div class="outlier-panel">
+                        <div class="ol-head">
+                            <strong>📊 沿線5駅の駅ビル価値データ（単位：億円）：</strong>
+                            <button type="button" id="btn-toggle-ol" class="dt-btn" onclick="toggleOutlier()">⚠️ 超高額駅（外れ値100億円）を追加</button>
+                        </div>
+                        <div id="ol-stats" class="ol-stats"></div>
+                        <div id="ol-svg"></div>
+                    </div>
+                    <div id="s2-check" class="chk-card"></div>
+                    <div class="stage-footer">
+                        <button type="button" class="dt-btn" onclick="switchStage(1)">◀ S1</button>
+                        <button type="button" class="dt-btn primary" onclick="switchStage(3)">次へ：S3 クロス集計表 ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3: クロス集計表 & アンケート設計 -->
+            <div id="stage-3" class="stage-pane">
+                <div class="dt-box">
+                    <div class="stage-head">
+                        <h2>📋 S3：乗客アンケート ＆ クロス集計表の空欄判定</h2>
+                        <span class="st-badge" id="badge-s3">未クリア</span>
+                    </div>
+                    <table class="dt-tbl">
+                        <thead><tr><th>乗客区分＼利用頻度</th><th>週3回以上</th><th>月1〜2回</th><th>年数回</th><th>計</th></tr></thead>
+                        <tbody>
+                            <tr><td>通学・通勤</td><td>24</td><td class="blank-cell">※</td><td>6</td><td><strong>40</strong></td></tr>
+                            <tr><td>観光</td><td>4</td><td>16</td><td>20</td><td>40</td></tr>
+                            <tr><td>合計</td><td>28</td><td>26</td><td>26</td><td><strong>80</strong></td></tr>
+                        </tbody>
+                    </table>
+                    <div id="s3-checks" class="check-grid"></div>
+                    <div class="stage-footer">
+                        <button type="button" class="dt-btn" onclick="switchStage(2)">◀ S2</button>
+                        <button type="button" class="dt-btn primary" onclick="switchStage(4)">次へ：S4 共テ演習(6問) ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4: 共通テスト実戦演習(6問) -->
+            <div id="stage-4" class="stage-pane">
+                <div class="dt-box">
+                    <div class="stage-head">
+                        <h2>📝 S4：共通テスト実戦演習（全6問・図解＆絞込ガイド）</h2>
+                        <span class="st-badge" id="badge-s4">0 / 6 問</span>
+                    </div>
+                    <p class="dt-lead">全6問すべて中立SVG図解付き・<code>💡 絞込ガイド</code>（誤答2択カット＆理由）対応！右下の電卓も活用しよう。</p>
+                    <div id="quiz-list"></div>
+                    <div class="dt-actions" style="margin-top:12px;">
+                        <button type="button" id="btn-finish-game" class="dt-btn primary" onclick="showClear()">🏆 決算発表＆あいことば</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-clear" class="screen">
+            <div class="dt-box">
+                <h2>🏆 TOTAL ASSETS SETTLEMENT!! 大決算クリア！</h2>
+                <div class="hero-banner-wrap clear-banner"><img src="./hero_banner.jpg" alt="ちくわ電鉄 クリア記念バナー" class="hero-banner-img"></div>
+                <div class="clear-stats">
+                    <div class="c-stat"><span>最終総資産</span><strong id="clear-money">10億円</strong></div>
+                    <div class="c-stat"><span>所有物件</span><strong id="clear-props">0件</strong></div>
+                    <div class="c-stat"><span>共テ演習</span><strong id="clear-quiz">0/6</strong></div>
+                </div>
+                <div class="dt-mutter"><strong>虚無ちくわ社長：</strong>「決算黒字で日本一ちく…今夜は社長室のおでん鍋で14時間爆睡するちく…」</div>
+                <div id="passcode-slot"></div>
+                <div class="dt-actions" style="margin-top:12px;">
+                    <button type="button" class="dt-btn primary" onclick="switchStage(4); showScreen('screen-play');">📝 演習を見直す</button>
+                    <button type="button" class="dt-btn" onclick="restartApp()">🔁 タイトルへ戻る</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>window.LEGO_ENHANCE_CFG = {"bgmTheme":"hero","guides":{"stage-1":{"text":"サイコロボタンで列車を進め、「⚡ 100回試行シミュ」で期待値への収束を見よう！","target":"#btn-sim-100"},"stage-2":{"text":"物件を購入してROIを確認し、外れ値ボタンで平均値と中央値の差を体験しよう！","target":"#btn-toggle-ol"},"stage-3":{"text":"クロス集計表の縦横合計から空欄※を計算し、アンケート設計の問題に答えよう！","target":"#s3-checks"},"stage-4":{"text":"図解付き6問に挑戦！右下の「電卓」や「💡 絞込ガイド」が便利だよ！","target":"#quiz-list"}}};</script>
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-pixel-world.js"></script>
+    <script src="./lego-calc.js"></script>
+    <script src="./lego-ninjutsu.js"></script>
+    <script src="./main.js"></script>
+    <script src="./lego-review.js"></script>
+</body>
+</html>
