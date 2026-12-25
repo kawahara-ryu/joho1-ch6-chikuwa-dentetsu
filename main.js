@@ -204,7 +204,22 @@ const quizDataRaw = [
     {
         title: 'Q1. 確率シミュレーションと期待値（2025第1回共テ模試型）',
         text: '図のようにサイコロの試行回数を10回から1000回へ増やすと、標本平均はどうなるか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><line x1="20" y1="28" x2="360" y2="28" stroke="#FACC15" stroke-width="2" stroke-dasharray="5 4"/><text x="355" y="22" fill="#FEF08A" font-size="9" text-anchor="end">期待値 3.5</text><text x="80" y="45" fill="#93C5FD" font-size="10" text-anchor="middle">10回試行</text><text x="290" y="45" fill="#6EE7B7" font-size="10" text-anchor="middle">1000回試行</text></svg>',
+        guideHint: '青い折れ線が右へ行くほど黄色い破線（理論上の期待値 3.5）にどんどん近づいていくよ！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図1：サイコロ試行回数と標本平均の収束（大数の法則）</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 118" role="img" aria-label="試行回数が増えると期待値3.5に収束するグラフ">
+                <rect x="0" y="0" width="560" height="118" rx="6" fill="#0B152B"/>
+                <line x1="48" y1="92" x2="528" y2="92" stroke="#475569" stroke-width="1.8"/>
+                <line x1="48" y1="52" x2="528" y2="52" stroke="#FACC15" stroke-width="1.8" stroke-dasharray="6 4"/>
+                <text x="524" y="45" fill="#FEF08A" font-size="10.5" font-weight="bold" text-anchor="end">期待値 3.5（理論平均）</text>
+                <polyline points="56,82 110,20 170,74 235,34 300,62 370,46 445,54 520,52" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+                <text x="72" y="108" fill="#93C5FD" font-size="10" text-anchor="middle">10回</text>
+                <text x="275" y="108" fill="#93C5FD" font-size="10" text-anchor="middle">100回</text>
+                <text x="500" y="108" fill="#86EFAC" font-size="10" font-weight="bold" text-anchor="middle">1000回</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['常に最大値の6に固定される', '理論上の期待値3.5に近づく', '必ず最小値の1に収束する', '回数を増やすほどばらつく'],
         ans: 1, exp: '十分に多くの回数を試行して平均を取ると、理論上の平均（期待値＝3.5）に近づく性質があります。',
         elimReasons: {
@@ -216,7 +231,14 @@ const quizDataRaw = [
     {
         title: 'Q2. クロス集計表の空欄（文科省サンプル問題型）',
         text: '図のクロス集計表で、決勝進出チームの合計が16のとき <strong>※</strong> の値はいくつか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="20" y="10" width="84" height="36" fill="#1E293B" stroke="#475569"/><text x="62" y="32" fill="#FFF" font-size="11" text-anchor="middle">Q1未満: 5</text><rect x="106" y="10" width="84" height="36" fill="#7F1D1D" stroke="#FACC15"/><text x="148" y="32" fill="#FEF08A" font-size="12" text-anchor="middle">※</text><rect x="192" y="10" width="84" height="36" fill="#1E293B" stroke="#475569"/><text x="234" y="32" fill="#FFF" font-size="11" text-anchor="middle">Q3超: 3</text><rect x="278" y="10" width="82" height="36" fill="#1E3A8A" stroke="#38BDF8"/><text x="319" y="32" fill="#FFF" font-size="11" text-anchor="middle">計: 16</text></svg>',
+        guideHint: '横の合計は 16！左の 5 と右の 3 を 16 から引き算して空欄を求めよう。',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表2：決勝進出16チームのクロス集計表</div>
+        <table class="mock-tbl">
+            <thead><tr><th>区分</th><th>Q1未満</th><th>Q1〜Q3（※）</th><th>Q3超</th><th>計</th></tr></thead>
+            <tbody><tr><td><strong>決勝進出</strong></td><td>5</td><td class="q-blank" data-reveal="8">［ ？ ］</td><td>3</td><td><strong>16</strong></td></tr></tbody>
+        </table>
+    </div>`,
         opts: ['6', '8', '9', '11'],
         ans: 1, exp: '横の合計は 16 なので、16 − 5 − 3 = 8 が入ります。',
         elimReasons: {
@@ -228,7 +250,17 @@ const quizDataRaw = [
     {
         title: 'Q3. アンケート回答方式の設計（2025第3回共テ模試型）',
         text: '図のように回答の種類が少なく範囲も決まっている質問に適した方式はどれか。',
-        svg: '<svg viewBox="0 0 380 54" width="100%" style="max-width:380px;"><rect x="24" y="10" width="150" height="34" rx="5" fill="#1E293B" stroke="#38BDF8"/><text x="99" y="32" fill="#93C5FD" font-size="10" text-anchor="middle">質問: 利用時間帯(朝/昼/夜)</text><rect x="206" y="10" width="150" height="34" rx="5" fill="#1E293B" stroke="#FACC15"/><text x="281" y="32" fill="#FEF08A" font-size="10" text-anchor="middle">誤入力を防ぎたい</text></svg>',
+        guideHint: '答えの種類が「朝・昼・夜」のように決まっているときは、どちらの方式が誤入力を防げるかな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表3：アンケート回答方式（自由記述 vs 選択式）の比較</div>
+        <table class="mock-tbl">
+            <thead><tr><th>方式</th><th>表記揺れ・誤入力</th><th>集計のしやすさ</th><th>適する設問例</th></tr></thead>
+            <tbody>
+                <tr><td>自由記述</td><td class="ng-mark">起きやすい</td><td>手間が大きい</td><td>改善の具体的アイデア</td></tr>
+                <tr><td>選択式</td><td class="ok-mark">防ぎやすい ○</td><td class="ok-mark">正確・高速 ○</td><td>利用時間帯（朝/昼/夜）</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['自由記述で何でも入力させる', '選択式で誤入力を防止する！', '設問そのものを全て削除する', '記号や数値のみランダム入力'],
         ans: 1, exp: '種類が限定される設問は選択式にすると範囲外の誤入力を防げ、集計も正確・高速になります。',
         elimReasons: {
@@ -240,7 +272,23 @@ const quizDataRaw = [
     {
         title: 'Q4. 外れ値と代表値',
         text: '図のように1件だけ極端に大きい値があるデータで、代表値として比較しやすいものはどれか。',
-        svg: '<svg viewBox="0 0 380 52" width="100%" style="max-width:380px;"><line x1="20" y1="28" x2="360" y2="28" stroke="#64748B" stroke-width="2"/><circle cx="40" cy="28" r="5" fill="#38BDF8"/><circle cx="52" cy="28" r="5" fill="#38BDF8"/><circle cx="64" cy="28" r="5" fill="#38BDF8"/><circle cx="76" cy="28" r="5" fill="#38BDF8"/><circle cx="340" cy="28" r="7" fill="#EF4444"/><text x="338" y="17" fill="#FCA5A5" font-size="9" text-anchor="end">外れ値</text></svg>',
+        guideHint: '外れ値に引っ張られにくく「データ全体の真ん中」を安定して表す代表値はどれかな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図4：極端に大きい外れ値が1件あるドットプロット</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 98" role="img" aria-label="右端に外れ値がある分布図">
+                <rect x="0" y="0" width="560" height="98" rx="6" fill="#0B152B"/>
+                <line x1="36" y1="54" x2="524" y2="54" stroke="#64748B" stroke-width="2"/>
+                <circle cx="64" cy="54" r="7" fill="#38BDF8"/><circle cx="84" cy="54" r="7" fill="#38BDF8"/>
+                <circle cx="104" cy="54" r="7" fill="#38BDF8"/><circle cx="124" cy="54" r="7" fill="#38BDF8"/>
+                <circle cx="144" cy="54" r="7" fill="#38BDF8"/>
+                <circle cx="492" cy="54" r="9" fill="#EF4444" stroke="#FEF08A" stroke-width="2"/>
+                <text x="104" y="80" fill="#BAE6FD" font-size="10.5" text-anchor="middle">大多数のデータ</text>
+                <text x="492" y="32" fill="#FCA5A5" font-size="11" font-weight="bold" text-anchor="middle">極端な外れ値！</text>
+                <text x="280" y="80" fill="#FEF08A" font-size="10" text-anchor="middle">平均値 → 右に引きずられる ／ 中央値 → 安定</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['最大値から最小値を引いた範囲', '外れ値に影響されにくい中央値', '全ての値を足して割った平均値', '外れ値だけを2倍にした合計値'],
         ans: 1, exp: '中央値は並べた時の真ん中の値なので、極端な外れ値があっても大きく歪みません。',
         elimReasons: {
@@ -252,7 +300,17 @@ const quizDataRaw = [
     {
         title: 'Q5. クロス集計を使う目的（2025第3回共テ模試型）',
         text: '図のように「学年」と「利用時間帯」を掛け合わせて集計する手法はどれか。',
-        svg: '<svg viewBox="0 0 380 54" width="100%" style="max-width:380px;"><rect x="20" y="10" width="90" height="34" fill="#1E3A8A" stroke="#38BDF8"/><text x="65" y="31" fill="#FFF" font-size="10" text-anchor="middle">属性(学年)</text><text x="128" y="32" fill="#FACC15" font-size="14" text-anchor="middle">×</text><rect x="148" y="10" width="100" height="34" fill="#065F46" stroke="#10B981"/><text x="198" y="31" fill="#FFF" font-size="10" text-anchor="middle">回答(時間帯)</text><text x="266" y="32" fill="#FACC15" font-size="14" text-anchor="middle">→</text><rect x="284" y="10" width="76" height="34" fill="#1E293B" stroke="#FACC15"/><text x="322" y="31" fill="#FEF08A" font-size="10" text-anchor="middle">関係分析</text></svg>',
+        guideHint: '「学年（属性）× 利用時間帯（回答）」のように2軸の表で関係性を分析する手法名を選ぼう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表5：2つの項目を掛け合わせた集計表の例</div>
+        <table class="mock-tbl">
+            <thead><tr><th>学年 ＼ 時間帯</th><th>朝</th><th>昼</th><th>夜</th><th>計</th></tr></thead>
+            <tbody>
+                <tr><td>1年生</td><td>12</td><td>28</td><td>10</td><td>50</td></tr>
+                <tr><td>2年生</td><td>8</td><td>18</td><td>24</td><td>50</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['データの単純な削除', '属性別のクロス集計', '画像の可逆圧縮処理', 'パスワードのハッシュ'],
         ans: 1, exp: '回答者の属性と質問項目を組み合わせて表にまとめ、関係性を分析する手法をクロス集計といいます。',
         elimReasons: {
@@ -264,7 +322,17 @@ const quizDataRaw = [
     {
         title: 'Q6. 割合の比較と母数の落とし穴',
         text: '図のA店・B店について、売上件数だけでなく「割合」も確認すべき理由はどれか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="24" y="10" width="150" height="36" rx="5" fill="#1E293B" stroke="#38BDF8"/><text x="99" y="32" fill="#93C5FD" font-size="10" text-anchor="middle">A店: 100人中 40人購入</text><rect x="206" y="10" width="150" height="36" rx="5" fill="#1E293B" stroke="#10B981"/><text x="281" y="32" fill="#6EE7B7" font-size="10" text-anchor="middle">B店: 20人中 14人購入</text></svg>',
+        guideHint: '件数だけ見るとA店(40＞14)だけど、割合で比べるとB店(70%＞40%)が逆転するよ！なぜ割合が必要かな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表6：A店・B店の来店客数（母数）と購入割合の比較</div>
+        <table class="mock-tbl">
+            <thead><tr><th>店舗</th><th>来店客数（母数）</th><th>購入件数</th><th>購入率（割合）</th></tr></thead>
+            <tbody>
+                <tr><td><strong>A店</strong></td><td>100人</td><td>40件</td><td class="q-blank" data-reveal="40%">［ ？ ］</td></tr>
+                <tr><td><strong>B店</strong></td><td>20人</td><td>14件</td><td class="q-blank" data-reveal="70%">［ ？ ］</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['母数が異なると件数比較は不正確', '合計人数が同じだと誤認しやすい', '割合を計算すると必ず100%になる', '件数が少ない店は必ず赤字だから'],
         ans: 0, exp: 'A店は購入率40%、B店は70%。来店客数（母数）が違うときは割合（相対度数）で比べるのが鉄則です。',
         elimReasons: {
